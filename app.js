@@ -1,3 +1,4 @@
+import { count, statsAllowed, setStatsAllowed, onStatsChange } from "./count.js";
 import { scan } from "./core.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -26,6 +27,7 @@ function run() {
   $("stale").hidden = true;
   if (!r.ok) { $("out").hidden = true; has = false; $("status").innerHTML = `<div class="${r.empty ? "empty" : "error"}" role="${r.empty ? "status" : "alert"}">${esc(r.error)}</div>`; $("live").textContent = r.error; return; }
   $("status").innerHTML = "";
+  count("lastfm2lb", $("src").value === EX ? "run-example" : "run-ok");
   const s = r.stats;
   $("sum").innerHTML = `<div><b>${s.total}</b>findings</div><div${s.gap ? ' class="crit"' : ""}><b>${s.gap}</b>no equivalent</div><div><b>${s.partial}</b>differs</div><div><b>${s.direct}</b>direct</div><div><b>${s.ambiguous}</b>ambiguous</div><div><b>${s.endpoint}</b>API URLs</div><div><b>${s.unknown}</b>unknown</div>`;
   const order = { danger: 0, warn: 1, info: 2 };
@@ -37,3 +39,11 @@ function run() {
 $("go").addEventListener("click", run);
 $("ex").addEventListener("click", () => { if ($("src").value.trim() && !confirm("Replace the box with the example?")) return; $("src").value = EX; run(); });
 $("src").addEventListener("input", () => { if (has) $("stale").hidden = false; });
+
+const statsBox = document.getElementById("stats");
+if (statsBox) {
+  statsBox.checked = statsAllowed();
+  onStatsChange((v) => { statsBox.checked = v; });
+  statsBox.addEventListener("change", () => { setStatsAllowed(statsBox.checked); if (statsBox.checked) count("lastfm2lb", "view"); });
+}
+count("lastfm2lb", "view");

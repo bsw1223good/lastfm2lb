@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hits.sh; base-uri 'none'; form-action 'none'">
 <title>Last.fm API to ListenBrainz Checker</title>
 <meta name="description" content="Free in-browser checker: paste source code to find recognized Last.fm API patterns with suggested ListenBrainz or MusicBrainz alternatives. Pattern search only; your input is not sent to any server.">
 <style>
@@ -82,6 +82,7 @@ a{color:var(--accent)}
   <footer>
     <p>Free and open source (MIT). Pattern search, not a parser: matches may occur in comments, strings or unrelated libraries and some calls may be missed. "Direct" means a documented operation for the same purpose, not a drop-in replacement. Mappings come from the official <a href="https://listenbrainz.readthedocs.io/en/latest/users/api/index.html" rel="noopener">ListenBrainz API docs</a> and <a href="https://musicbrainz.org/doc/MusicBrainz_API" rel="noopener">MusicBrainz API docs</a>.</p>
     <p>Wrong or missing mapping? <a href="https://github.com/bsw1223good/lastfm2lb/issues" rel="noopener">Open an issue</a>.</p>
+    <p><label><input type="checkbox" id="stats"> Allow usage statistics</label> — optional. If you allow it, this tool uses hits.sh to count page loads and processing events in aggregate. Hits.sh receives your IP address and standard browser request information. According to its <a href="https://hits.sh/privacy/" rel="noopener">privacy policy</a>, it does not track IP addresses. No file contents, filenames, pasted text or processing results are sent. The tool works normally without analytics.</p>
   </footer>
 </div>
 <script type="module" src="./app.js"></script>
