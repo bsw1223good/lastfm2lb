@@ -51,6 +51,7 @@ t("REG-R2-02 userinfo disguise → 0", () => assert.equal(scan('u = "https://ws.
 t("REG-R2-03 host inside another URL path → 0", () => assert.equal(scan('u = "https://evil.example//ws.audioscrobbler.com/"').findings.filter(f => f.status === "endpoint").length, 0));
 t("REG-R2-04 real endpoint with port → 1", () => assert.equal(scan('u = "https://ws.audioscrobbler.com:443/2.0/"').findings.filter(f => f.status === "endpoint").length, 1));
 t("protocol-relative endpoint still found", () => assert.equal(scan('u = "//ws.audioscrobbler.com/2.0/"').findings.filter(f => f.status === "endpoint").length, 1));
+t("Last.fm-compatible proxy mentioned for submissions only", () => { for (const k of ["track.scrobble", "track.updateNowPlaying"]) assert.match(METHODS[k].note, /compatibility proxy for Last\.fm and AudioScrobbler clients/); assert.doesNotMatch(METHODS["user.getRecentTracks"].note, /compatibility proxy/); });
 t("library table candidates present", () => { for (const v of Object.values(LIB)) assert.ok(v.methods.length >= 1); });
 t("disclaimer note always present", () => assert.ok(scan("x").notes.some(x => /Pattern search on plain text/.test(x.text))));
 
